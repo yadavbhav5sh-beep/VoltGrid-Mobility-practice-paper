@@ -1,0 +1,2 @@
+# Lakeflow Designer pipeline assets are not supported by Git folders
+*.dbpipeline.json
