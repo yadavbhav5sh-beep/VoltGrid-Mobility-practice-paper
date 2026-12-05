@@ -115,6 +115,6 @@ print("Deleted stations (latest event = DELETE):")
 joined.where(F.col("op") == "DELETE").select("station_id").show(truncate=False)
 
 print("UPDATEs ignored for stations that never existed:")
-joined.where((F.col("op") != "DELETE") & ~F.col("known")).select(
+joined.where((F.col("op") != "DELETE") & F.col("known").isNull()).select(
     "station_id", "station_name"
 ).show(truncate=False)
